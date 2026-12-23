@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Thi Trắc Nghiệm Công Nghệ: Lâm Nghiệp &amp; Thủy Sản (Đề 2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .option-btn {
+      transition: all 0.15s ease-in-out;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ================= START / CONFIG SCREEN ================= -->
+  <div id="start-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden fade-in">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-600 p-6 sm:p-8 text-white">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
+          <span>Kiểm tra trực tuyến</span>
+          <span>•</span>
+          <span>Đề số 2</span>
+          <span>•</span>
+          <span>Thang điểm 10</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Đề Thi Trắc Nghiệm Công Nghệ:<br class="hidden sm:block" /> Lâm Nghiệp &amp; Thủy Sản (Đề 2)
+        </h1>
+        <p class="mt-3 text-emerald-50 text-sm sm:text-base leading-relaxed">
+          Gồm <strong>24 câu trắc nghiệm nhiều lựa chọn</strong> (6,0 điểm) và <strong>4 câu trắc nghiệm Đúng/Sai</strong> (4,0 điểm). Hệ thống tự động xáo trộn câu hỏi và thứ tự đáp án A, B, C, D mỗi lần làm bài.
+        </p>
+      </div>
+
+      <!-- Configuration Body -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Select Mode -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">1. Chọn chế độ thi</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" data-mode="practice" class="mode-select-btn text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 ring-2 ring-emerald-200 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-emerald-900">Thi thử (Luyện tập)</span>
+                <span class="w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                </span>
+              </div>
+              <p class="text-xs text-emerald-700 leading-relaxed">
+                Hiện đáp án đúng/sai và giải thích ngay lập tức sau khi chọn. Không giới hạn thời gian.
+              </p>
+            </button>
+
+            <button type="button" data-mode="exam" class="mode-select-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-800">Thi thật (45 phút)</span>
+                <span class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Đếm ngược 45:00, ẩn đáp án khi làm bài. Nộp bài (hoặc hết giờ tự nộp) mới chấm điểm và xem giải thích.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Select Display Layout -->
+        <div>
+          <label class="block text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">2. Cách hiển thị câu hỏi</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" data-layout="all" class="layout-select-btn text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 ring-2 ring-emerald-200 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-emerald-900">Hiển thị toàn bộ</span>
+                <span class="w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                </span>
+              </div>
+              <p class="text-xs text-emerald-700">Lướt danh sách dọc để xem và làm toàn bộ câu hỏi.</p>
+            </button>
+
+            <button type="button" data-layout="single" class="layout-select-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-slate-800">Hiển thị từng câu</span>
+                <span class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center">
+                  <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">Tập trung từng câu một, có nút Câu trước / Câu tiếp theo.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scoring info box -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs text-slate-600 space-y-1.5">
+          <div class="font-semibold text-slate-800 text-sm mb-1">Cơ cấu tính điểm (Thang điểm 10,00):</div>
+          <p>• <strong>Phần I (24 câu ABCD):</strong> 6,00 điểm (mỗi câu đúng <strong>0,25 điểm</strong>).</p>
+          <p>• <strong>Phần II (4 câu Đúng/Sai, mỗi câu 4 ý a, b, c, d):</strong> 4,00 điểm (đúng 1 ý: <strong>0,1</strong> • 2 ý: <strong>0,25</strong> • 3 ý: <strong>0,5</strong> • 4 ý: <strong>1,0 điểm</strong>).</p>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-btn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-base shadow-lg shadow-emerald-600/20 transition transform active:scale-[0.99]">
+          Bắt đầu làm bài
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUIZ SCREEN ================= -->
+  <div id="quiz-screen" class="hidden flex-1 flex flex-col">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Left: Title & Mode -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button id="back-home-btn" type="button" title="Về trang chủ" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-slate-800 truncate">Công Nghệ: Lâm Nghiệp &amp; Thủy Sản (Đề 2)</h2>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="header-mode-badge" class="font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Thi thử</span>
+              <span id="header-progress" class="text-slate-500 hidden sm:inline">Đã làm: 0/28 câu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Timer, Layout Toggle, Submit/Restart -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Timer (visible in exam mode) -->
+          <div id="timer-box" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-mono font-bold text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display">45:00</span>
+          </div>
+
+          <!-- Toggle Layout -->
+          <button id="toggle-layout-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium transition">
+            Từng câu
+          </button>
+
+          <!-- Submit / Restart Button -->
+          <button id="submit-btn" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            Nộp bài
+          </button>
+          <button id="restart-btn" type="button" class="hidden px-3 sm:px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            Làm lại đề mới
+          </button>
+
+          <!-- Mobile Palette Toggle -->
+          <button id="mobile-palette-btn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-300 bg-white text-slate-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6 flex gap-6 flex-1">
+      <!-- Questions Container -->
+      <main class="flex-1 min-w-0 space-y-5">
+        <!-- Result Banner (shown after submitting) -->
+        <div id="result-banner" class="hidden bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden fade-in">
+          <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-emerald-100 text-xs uppercase font-bold tracking-wider mb-1">Kết quả bài làm</p>
+              <h3 class="text-2xl sm:text-3xl font-extrabold" id="result-total-score">0,00 / 10,00 điểm</h3>
+              <p class="text-sm text-emerald-50 mt-1" id="result-summary-text">Hoàn thành bài thi Đề 2</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="result-restart-btn" type="button" class="px-4 py-2 rounded-xl bg-white text-emerald-700 font-bold text-sm hover:bg-emerald-50 transition shadow">
+                Làm lại đề mới (Xáo trộn)
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-slate-50 text-center">
+            <div class="p-3.5">
+              <div class="text-xs text-slate-500 font-medium">Điểm Phần I</div>
+              <div class="text-lg font-bold text-slate-800" id="res-p1-score">0,00 / 6,00</div>
+              <div class="text-xs text-slate-500" id="res-p1-count">0/24 câu đúng</div>
+            </div>
+            <div class="p-3.5">
+              <div class="text-xs text-slate-500 font-medium">Điểm Phần II</div>
+              <div class="text-lg font-bold text-slate-800" id="res-p2-score">0,00 / 4,00</div>
+              <div class="text-xs text-slate-500" id="res-p2-count">0/16 ý đúng</div>
+            </div>
+            <div class="p-3.5">
+              <div class="text-xs text-slate-500 font-medium">Thời gian làm bài</div>
+              <div class="text-lg font-bold text-slate-800" id="res-time-spent">00:00</div>
+              <div class="text-xs text-slate-500" id="res-mode-label">Thi thử</div>
+            </div>
+            <div class="p-3.5">
+              <div class="text-xs text-slate-500 font-medium">Đánh giá</div>
+              <div class="text-lg font-bold text-emerald-600" id="res-rank">Đang tính...</div>
+              <div class="text-xs text-slate-500">Xem giải thích bên dưới</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Questions List -->
+        <div id="questions-container" class="space-y-5"></div>
+
+        <!-- Single Question Navigation Footer -->
+        <div id="single-nav-footer" class="hidden flex items-center justify-between pt-2 pb-6">
+          <button id="prev-q-btn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Câu trước
+          </button>
+          <span id="single-q-indicator" class="text-sm font-semibold text-slate-600">Câu 1 / 28</span>
+          <button id="next-q-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-1.5 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            Câu tiếp theo
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </main>
+
+      <!-- Sidebar Question Palette (Desktop) -->
+      <aside id="palette-sidebar" class="hidden lg:block w-72 shrink-0">
+        <div class="sticky top-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-800 text-sm">Bảng câu hỏi</h3>
+            <span id="sidebar-progress" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">0/28</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-100 border border-sky-400"></span> Đã làm</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đúng</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Sai / Chưa đủ</div>
+          </div>
+
+          <!-- Part I Grid -->
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần I (24 câu)</div>
+            <div id="palette-p1" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+
+          <!-- Part II Grid -->
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần II (4 câu Đ/S)</div>
+            <div id="palette-p2" class="grid grid-cols-4 gap-1.5"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobile Palette Drawer -->
+  <div id="mobile-palette-modal" class="hidden fixed inset-0 z-50 lg:hidden">
+    <div id="mobile-palette-backdrop" class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-white shadow-2xl p-5 flex flex-col gap-4 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-slate-800">Bảng câu hỏi</h3>
+        <button id="close-mobile-palette" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 text-xs text-slate-600">
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-100 border border-sky-400"></span> Đã làm</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đúng</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Sai / Chưa đủ</div>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần I (24 câu)</div>
+        <div id="mobile-palette-p1" class="grid grid-cols-6 gap-1.5"></div>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần II (4 câu Đ/S)</div>
+        <div id="mobile-palette-p2" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4 fade-in">
+      <h3 class="text-lg font-bold text-slate-800" id="confirm-title">Xác nhận nộp bài</h3>
+      <p class="text-sm text-slate-600" id="confirm-message">Bạn có chắc chắn muốn nộp bài ngay bây giờ không?</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          Hủy
+        </button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+          Nộp bài ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-800 text-white text-sm font-medium shadow-lg"></div>
+
+  <script>
+    // ================= RAW QUESTION DATA (ĐỀ SỐ 2) =================
+    const RAW_PART1 = [
+      {
+        id: 'p1_1',
+        question: 'Hoạt động nào sau đây là một trong những hoạt động cơ bản của lâm nghiệp?',
+        correct: 'Quản lí, bảo vệ, phát triển, sử dụng rừng.',
+        wrongs: ['Đánh bắt cá xa bờ.', 'Chế biến thức ăn chăn nuôi gia cầm.', 'Nuôi tôm siêu thâm canh trên cát.'],
+        explanation: 'Hoạt động cơ bản của lâm nghiệp gồm quản lí, bảo vệ, phát triển và sử dụng rừng.'
+      },
+      {
+        id: 'p1_2',
+        question: 'Nguyên nhân chủ yếu nào sau đây làm suy thoái tài nguyên rừng ở nước ta?',
+        correct: 'Phá rừng để lấy đất sản xuất nông nghiệp, trồng cây công nghiệp và cháy rừng.',
+        wrongs: ['Áp dụng công nghệ cao trong chế biến gỗ.', 'Tăng cường trồng rừng sản xuất gỗ lớn.', 'Khoanh nuôi xúc tiến tái sinh rừng.'],
+        explanation: 'Phá rừng làm đất nông nghiệp, trồng cây công nghiệp và cháy rừng là nguyên nhân chủ yếu gây suy thoái rừng.'
+      },
+      {
+        id: 'p1_3',
+        question: 'Trong các chỉ tiêu sau, chỉ tiêu nào được dùng để đánh giá khả năng sinh trưởng của cây rừng?',
+        correct: 'Đường kính thân cây, chiều cao cây, đường kính tán.',
+        wrongs: ['Khả năng ra hoa, kết quả.', 'Sự phân hoá cơ quan sinh dục.', 'Hàm lượng mùn trong đất rừng.'],
+        explanation: 'Chỉ tiêu sinh trưởng của cây rừng là sự tăng lên về kích thước (đường kính thân, chiều cao, đường kính tán).'
+      },
+      {
+        id: 'p1_4',
+        question: 'Ở quá trình sinh trưởng và phát triển của cây rừng, giai đoạn nào cây bắt đầu ra hoa, kết quả và sinh trưởng mạnh về chiều cao, đường kính?',
+        correct: 'Giai đoạn gần thành thục.',
+        wrongs: ['Giai đoạn non.', 'Giai đoạn thành thục.', 'Giai đoạn già cỗi.'],
+        explanation: 'Giai đoạn gần thành thục cây bắt đầu ra hoa, kết quả và sinh trưởng mạnh về chiều cao, đường kính.'
+      },
+      {
+        id: 'p1_5',
+        question: 'Ở miền Trung nước ta, thời vụ trồng rừng thích hợp nhất là vào khoảng thời gian nào?',
+        correct: 'Mùa mưa (từ tháng 9 đến tháng 12).',
+        wrongs: ['Tháng 1 đến tháng 3.', 'Mùa khô (từ tháng 4 đến tháng 6).', 'Quanh năm như nhau.'],
+        explanation: 'Miền Trung có mùa mưa tập trung vào cuối năm (tháng 9–12), đủ ẩm độ để cây con bén rễ.'
+      },
+      {
+        id: 'p1_6',
+        question: 'Ý nghĩa quan trọng nhất của việc bảo vệ và khai thác tài nguyên rừng bền vững là gì?',
+        correct: 'Duy trì chức năng phòng hộ, bảo vệ môi trường, bảo tồn đa dạng sinh học và phát triển kinh tế lâu dài.',
+        wrongs: ['Tăng nhanh sản lượng gỗ khai thác bất chấp chất lượng rừng.', 'Chuyển toàn bộ rừng tự nhiên thành đất canh tác nông nghiệp.', 'Giảm sự tham gia của cộng đồng địa phương vào quản lí rừng.'],
+        explanation: 'Khai thác bền vững giúp duy trì phòng hộ, bảo vệ môi trường, đa dạng sinh học và kinh tế lâu dài.'
+      },
+      {
+        id: 'p1_7',
+        question: 'Phương thức khai thác rừng nào tiến hành chặt toàn bộ cây rừng đã thành thục trên một khoảnh chặt trong một mùa chặt (thường dưới 1 năm)?',
+        correct: 'Khai thác trắng.',
+        wrongs: ['Khai thác chọn.', 'Khai thác dần.', 'Khai thác tỉa thưa.'],
+        explanation: 'Khai thác trắng chặt toàn bộ cây thành thục trên một khoảnh trong một mùa chặt (thường dưới 1 năm).'
+      },
+      {
+        id: 'p1_8',
+        question: 'Trong bối cảnh cuộc cách mạng công nghiệp 4.0, ngành thủy sản nước ta có triển vọng nào sau đây?',
+        correct: 'Phát triển theo hướng hiện đại, ứng dụng công nghệ cao (AI, IoT, BigData), thích ứng biến đổi khí hậu và nâng cao chuỗi giá trị xuất khẩu.',
+        wrongs: ['Thu hẹp quy mô sản xuất hàng hóa.', 'Chỉ tập trung khai thác ven bờ, hạn chế nuôi trồng.', 'Giảm dần vai trò trong cơ cấu kinh tế biển.'],
+        explanation: 'Triển vọng 4.0 của thủy sản là hiện đại hóa, ứng dụng AI/IoT/BigData, thích ứng biến đổi khí hậu.'
+      },
+      {
+        id: 'p1_9',
+        question: 'Dựa vào nguồn gốc, tôm thẻ chân trắng và cá tầm nuôi ở Việt Nam thuộc nhóm thủy sản nào?',
+        correct: 'Nhóm ngoại nhập.',
+        wrongs: ['Nhóm bản địa.', 'Nhóm nước lạnh.', 'Nhóm động vật thân mềm.'],
+        explanation: 'Tôm thẻ chân trắng và cá tầm là nhóm thủy sản ngoại nhập được đưa vào nuôi ở Việt Nam.'
+      },
+      {
+        id: 'p1_10',
+        question: 'Theo đặc điểm cấu tạo, loài nào sau đây thuộc nhóm giáp xác?',
+        correct: 'Tôm sú, cua biển.',
+        wrongs: ['Nghêu, hàu.', 'Cá tra, cá rô phi.', 'Ba ba, ếch.'],
+        explanation: 'Tôm sú và cua biển thuộc nhóm giáp xác (nghêu/hàu là thân mềm; cá là động vật có xương sống).'
+      },
+      {
+        id: 'p1_11',
+        question: 'Phương thức nuôi trồng thủy sản nào phụ thuộc hoàn toàn vào nguồn thức ăn tự nhiên, mật độ thả thấp, diện tích ao đầm lớn và vốn vận hành thấp?',
+        correct: 'Nuôi quảng canh.',
+        wrongs: ['Nuôi thâm canh.', 'Nuôi bán thâm canh.', 'Nuôi siêu thâm canh tuần hoàn.'],
+        explanation: 'Nuôi quảng canh có mật độ thấp, diện tích lớn, vốn ít và phụ thuộc hoàn toàn thức ăn tự nhiên.'
+      },
+      {
+        id: 'p1_12',
+        question: 'Khoảng giá trị pH phù hợp cho hầu hết các loài động vật thủy sản sinh trưởng tốt là:',
+        correct: '6,5 - 8,5.',
+        wrongs: ['4,0 - 5,5.', '9,0 - 10,5.', '5,0 - 6,0.'],
+        explanation: 'Khoảng pH thích hợp cho hầu hết động vật thủy sản sinh trưởng tốt là 6,5 - 8,5.'
+      },
+      {
+        id: 'p1_13',
+        question: 'Vì sao quá trình tái sản xuất tự nhiên luôn giữ vai trò quyết định trong sản xuất lâm nghiệp?',
+        correct: 'Vì cây rừng là thực thể sống phát triển theo quy luật sinh học, mọi tác động kĩ thuật cần thuận theo tự nhiên để đạt hiệu quả và bền vững.',
+        wrongs: ['Vì con người không thể tác động vào quá trình sinh trưởng của cây rừng.', 'Vì chu kì kinh doanh lâm nghiệp rất ngắn.', 'Vì rừng chỉ mọc tự nhiên mà không cần trồng mới.'],
+        explanation: 'Cây rừng là thực thể sống theo quy luật sinh học; tác động kĩ thuật cần thuận theo tự nhiên.'
+      },
+      {
+        id: 'p1_14',
+        question: 'Khi trồng rừng bằng cây con có bầu, vì sao ở bước 2 cần rạch và xé bỏ vỏ bầu trước khi đặt cây vào hố?',
+        correct: 'Để bộ rễ cây con phát triển thuận lợi, lan tỏa đều và hấp thu chất dinh dưỡng dễ dàng hơn.',
+        wrongs: ['Để tiết kiệm chi phí mua bầu cho vụ sau.', 'Để giữ nước cho bầu đất không bị khô.', 'Để tránh sâu bệnh tấn công vào thân cây.'],
+        explanation: 'Rạch, xé bỏ vỏ bầu để rễ cây phát triển thuận lợi, lan tỏa đều và hấp thu dinh dưỡng tốt hơn.'
+      },
+      {
+        id: 'p1_15',
+        question: 'So với khai thác trắng, phương thức khai thác chọn có ưu điểm nổi bật nào về mặt môi trường?',
+        correct: 'Đất rừng không bị phơi trống hoàn toàn, hạn chế xói mòn đất và ít làm xáo trộn tiểu hoàn cảnh rừng.',
+        wrongs: ['Tạo rừng mới đều tuổi nhanh nhất.', 'Thu hoạch toàn bộ gỗ trên diện rộng trong thời gian ngắn nhất.', 'Dễ áp dụng cơ giới hóa đồng loạt trên mọi địa hình.'],
+        explanation: 'Khai thác chọn giữ lại lớp cây che phủ nên đất không phơi trống, hạn chế xói mòn và ít xáo trộn môi trường rừng.'
+      },
+      {
+        id: 'p1_16',
+        question: 'Xu hướng chuyển đổi xanh và nuôi trồng thủy sản theo tiêu chuẩn VietGAP mang lại lợi ích gì?',
+        correct: 'Kiểm soát các khâu nuôi, đảm bảo an toàn thực phẩm, bảo vệ môi trường và nâng cao khả năng truy xuất nguồn gốc, xuất khẩu.',
+        wrongs: ['Tăng sử dụng kháng sinh và hóa chất cấm để tăng trọng nhanh.', 'Không cần ghi chép nhật kí sản xuất.', 'Giảm yêu cầu về xử lí chất thải.'],
+        explanation: 'VietGAP và chuyển đổi xanh giúp kiểm soát khâu nuôi, an toàn thực phẩm, bảo vệ môi trường và truy xuất nguồn gốc.'
+      },
+      {
+        id: 'p1_17',
+        question: 'Độ trong của nước ao nuôi thủy sản chủ yếu chịu ảnh hưởng của yếu tố nào?',
+        correct: 'Mật độ vi tảo (thực vật phù du), cặn lơ lửng và phù sa trong nước.',
+        wrongs: ['Áp suất khí quyển.', 'Độ sâu của mực thủy triều.', 'Hàm lượng muối ăn tinh khiết.'],
+        explanation: 'Độ trong của nước ao nuôi chủ yếu phụ thuộc mật độ vi tảo, cặn lơ lửng và phù sa.'
+      },
+      {
+        id: 'p1_18',
+        question: 'Trong ao nuôi thủy sản mật độ cao, lượng thức ăn dư thừa và chất bài tiết tích tụ nhiều sẽ làm tăng hàm lượng khí độc nào?',
+        correct: 'Khí ammonia',
+        wrongs: ['Khí oxygen', 'Khí nitrogen', 'Khí argon'],
+        explanation: 'Thức ăn dư thừa và chất thải phân hủy làm tăng khí độc ammonia (NH3).'
+      },
+      {
+        id: 'p1_19',
+        question: 'Vì sao không nên sử dụng đồng thời hóa chất diệt tảo và chế phẩm sinh học cùng lúc trong ao nuôi thủy sản?',
+        correct: 'Vì hóa chất diệt tảo có thể tiêu diệt hoặc ức chế vi sinh vật có lợi trong chế phẩm sinh học; chế phẩm sinh học thường dùng sau xử lí hóa chất 2–3 ngày.',
+        wrongs: ['Vì hai loại này làm tăng pH đột ngột.', 'Vì làm nước chuyển sang màu đỏ tươi.', 'Vì làm giảm độ mặn của ao nuôi.'],
+        explanation: 'Hóa chất diệt tảo tiêu diệt/ức chế vi sinh vật có lợi trong chế phẩm sinh học (cần cách nhau 2–3 ngày).'
+      },
+      {
+        id: 'p1_20',
+        question: 'Nước thải sau khi thu hoạch thủy sản cần được quản lí như thế nào để bảo vệ môi trường?',
+        correct: 'Thu gom về ao, mương lắng hoặc hệ thống xử lí đạt chuẩn trước khi thải ra ngoài hoặc tái sử dụng.',
+        wrongs: ['Thải thẳng ra sông, kênh rạch công cộng để tiết kiệm diện tích.', 'Chôn lấp trực tiếp cạnh bờ ao nuôi.', 'Bơm sang ao nuôi kế bên đang có vật nuôi khỏe mạnh.'],
+        explanation: 'Nước thải sau thu hoạch phải thu gom về ao/mương lắng hoặc hệ thống xử lí đạt chuẩn trước khi thải.'
+      },
+      {
+        id: 'p1_21',
+        question: 'Ở một vùng đồi dốc cao tại địa phương có nguy cơ xói mòn mạnh vào mùa mưa lũ và nhiều diện tích đất trống sau khai thác, giải pháp nào phù hợp nhất để vừa phủ xanh vừa bảo vệ đất?',
+        correct: 'Trồng rừng phòng hộ/rừng kết hợp cây bản địa, giữ lớp thảm thực bì hợp lí và chăm sóc (làm cỏ, xới đất, vun gốc, trồng dặm) đúng kĩ thuật.',
+        wrongs: ['Trồng thuần loài mật độ quá thưa và không chăm sóc.', 'Cày xới toàn bộ sườn dốc vào đầu mùa mưa lớn.', 'Thả gia súc chăn thả tự do trên diện tích mới trồng.'],
+        explanation: 'Đồi dốc dễ xói mòn cần trồng rừng phòng hộ/cây bản địa, giữ thảm thực bì và chăm sóc đúng kĩ thuật.'
+      },
+      {
+        id: 'p1_22',
+        question: 'Một hộ nuôi tôm thẻ chân trắng gặp tình trạng nước ao có độ trong giảm thấp do tảo phát triển quá dày vào những ngày nắng nóng. Biện pháp xử lí nào hợp lí?',
+        correct: 'Giảm lượng thức ăn dư thừa, thay nước hợp lí (khoảng 10–20%/ngày nếu đủ điều kiện), dùng chế phẩm sinh học hoặc che bớt nắng/xử lí tảo đúng kĩ thuật.',
+        wrongs: ['Bón thêm phân đạm để tảo phát triển đồng đều hơn.', 'Tắt toàn bộ quạt nước và sục khí vào ban đêm.', 'Thả thêm cá ăn thực vật không kiểm soát.'],
+        explanation: 'Tảo quá dày cần giảm thức ăn thừa, thay nước hợp lí (10–20%/ngày), dùng vi sinh hoặc xử lí tảo đúng kĩ thuật.'
+      },
+      {
+        id: 'p1_23',
+        question: 'Ở vùng ven biển miền Trung thường xảy ra mưa lớn kéo dài vào mùa thu đông, độ mặn ao nuôi tôm lợ có nguy cơ giảm đột ngột và phân tầng mặn. Người nuôi cần làm gì?',
+        correct: 'Tháo bớt nước tầng mặt (nước mưa nhạt) và chạy quạt nước/sục khí để tránh phân tầng và sốc độ mặn cho tôm.',
+        wrongs: ['Bổ sung thêm nước ngọt từ kênh mương vào tầng mặt.', 'Ngừng theo dõi độ mặn vì mưa không ảnh hưởng đến tôm.', 'Tăng gấp đôi lượng thức ăn ngay khi mưa lớn.'],
+        explanation: 'Mưa lớn làm giảm mặn tầng mặt, cần tháo bớt nước mặt và chạy quạt nước/sục khí tránh phân tầng, sốc mặn.'
+      },
+      {
+        id: 'p1_24',
+        question: 'Một học sinh có mong muốn làm việc trong lĩnh vực quản lí, bảo vệ rừng bền vững và ứng dụng công nghệ trong thủy sản. Theo yêu cầu đối với người lao động ngành lâm nghiệp và thủy sản, học sinh đó cần rèn luyện những yếu tố nào?',
+        correct: 'Kiến thức – kĩ năng chuyên môn, khả năng ứng dụng công nghệ mới, sức khỏe, tinh thần trách nhiệm, ý thức bảo vệ môi trường và tuân thủ pháp luật.',
+        wrongs: ['Chỉ cần sức khỏe tốt, không cần kiến thức chuyên môn hay tuân thủ quy định.', 'Chỉ cần làm việc theo kinh nghiệm cá nhân, không cần ghi chép hay an toàn lao động.', 'Tránh tiếp xúc với công nghệ số và quy trình chuẩn.'],
+        explanation: 'Người lao động cần kiến thức – kĩ năng, ứng dụng công nghệ mới, sức khỏe, trách nhiệm và ý thức môi trường/pháp luật.'
+      }
+    ];
+
+    const RAW_PART2 = [
+      {
+        id: 'p2_1',
+        stem: 'Một vùng rừng trồng sản xuất và rừng phòng hộ tại địa phương đang đối mặt với nguy cơ cháy rừng vào mùa khô và khai thác gỗ không bền vững.',
+        items: [
+          { label: 'a', text: 'Trồng dặm đối với cây sinh trưởng nhanh cần thực hiện trong năm đầu sau khi trồng nếu tỉ lệ sống dưới 85% so với mật độ ban đầu.', answer: true, explanation: 'Với cây sinh trưởng nhanh, cần trồng dặm trong năm đầu nếu tỉ lệ sống dưới 85%.' },
+          { label: 'b', text: 'Rừng phòng hộ có địa hình dốc, xung quanh đầu nguồn rất thích hợp để áp dụng khai thác trắng trên diện rộng.', answer: false, explanation: 'Rừng phòng hộ đầu nguồn, địa hình dốc tuyệt đối không áp dụng khai thác trắng trên diện rộng vì dễ gây xói mòn, lũ quét.' },
+          { label: 'c', text: 'Tuyên truyền pháp luật, tuần tra bảo vệ rừng, chủ động phòng cháy chữa cháy và khai thác không vượt quá khả năng tăng trưởng của rừng là những biện pháp quan trọng để bảo vệ và khai thác bền vững.', answer: true, explanation: 'Tuyên truyền, tuần tra, PCCC và khai thác trong giới hạn tăng trưởng là các giải pháp bền vững.' },
+          { label: 'd', text: 'Nếu người dân địa phương trồng rừng gỗ lớn theo chứng chỉ quản lí rừng bền vững (như FSC) kết hợp bảo vệ rừng đầu nguồn sẽ vừa nâng cao giá trị kinh tế, vừa hạn chế xói mòn, lũ lụt.', answer: true, explanation: 'Trồng rừng gỗ lớn có chứng chỉ FSC kết hợp bảo vệ rừng đầu nguồn vừa tăng giá trị kinh tế vừa bảo vệ môi trường.' }
+        ]
+      },
+      {
+        id: 'p2_2',
+        stem: 'Khi tìm hiểu về các nhóm thủy sản và phương thức nuôi phổ biến, một nhóm học sinh đưa ra các nhận định sau:',
+        items: [
+          { label: 'a', text: 'Nhóm cá là động vật có xương sống, đa số biến nhiệt và hô hấp bằng mang.', answer: true, explanation: 'Cá là động vật có xương sống, đa số biến nhiệt và hô hấp bằng mang.' },
+          { label: 'b', text: 'Nuôi trồng thủy sản thâm canh có mật độ thả giống cao, phụ thuộc hoàn toàn vào thức ăn tự nhiên và không cần chủ động cấp thoát nước.', answer: false, explanation: 'Nuôi thâm canh sử dụng thức ăn công nghiệp và cần chủ động cấp thoát nước; phụ thuộc thức ăn tự nhiên là đặc điểm của quảng canh.' },
+          { label: 'c', text: 'Ở Việt Nam, xu hướng phát triển thủy sản gắn với chuyển đổi xanh, giảm áp lực khai thác ven bờ, đẩy mạnh nuôi trồng bền vững và ứng dụng công nghệ cao.', answer: true, explanation: 'Xu hướng ngành thủy sản Việt Nam là chuyển đổi xanh, giảm khai thác ven bờ, nuôi bền vững và công nghệ cao.' },
+          { label: 'd', text: 'Với ao nuôi có diện tích nhỏ, nguồn nước chủ động, có điều kiện đầu tư thiết bị sục khí/quạt nước và quản lí chặt chẽ thức ăn, lựa chọn nuôi bán thâm canh hoặc thâm canh sẽ tối ưu năng suất hơn quảng canh truyền thống.', answer: true, explanation: 'Ao diện tích nhỏ, chủ động nước và có đầu tư sục khí phù hợp với bán thâm canh hoặc thâm canh để tối ưu năng suất.' }
+        ]
+      },
+      {
+        id: 'p2_3',
+        stem: 'Trong quá trình theo dõi môi trường ao nuôi thủy sản, người nuôi đo các chỉ tiêu thủy lí, thủy hóa và thủy sinh.',
+        items: [
+          { label: 'a', text: 'Để đo độ trong của nước ao nuôi, người ta thường sử dụng đĩa Secchi.', answer: true, explanation: 'Đĩa Secchi là dụng cụ tiêu chuẩn dùng để đo độ trong của nước ao nuôi.' },
+          { label: 'b', text: 'Hàm lượng oxygen hòa tan trong nước ao nuôi thường có xu hướng cao nhất vào lúc rạng sáng do thực vật quang hợp mạnh suốt đêm.', answer: false, explanation: 'Ban đêm thực vật không quang hợp mà chỉ hô hấp tiêu thụ oxygen, nên lượng O2 hòa tan thấp nhất vào lúc rạng sáng.' },
+          { label: 'c', text: 'Khoảng 70% lượng thức ăn đưa vào hệ thống nuôi có thể trở thành chất thải (thức ăn thừa/tan rã, phân, chất bài tiết), tích tụ trong nước và bùn đáy gây suy giảm chất lượng môi trường.', answer: true, explanation: 'Khoảng 70% lượng thức ăn có thể chuyển thành chất thải tích tụ trong ao.' },
+          { label: 'd', text: 'Nếu ao nuôi cá nước ngọt có màu nước xanh đậm, độ trong rất thấp và khí độc tăng cao, việc quản lí thức ăn, siphon/thay nước hợp lí và sử dụng chế phẩm vi sinh sẽ giúp cải thiện môi trường nuôi.', answer: true, explanation: 'Khi nước quá xanh đậm, khí độc tăng, cần quản lí thức ăn, siphon/thay nước và bổ sung vi sinh.' }
+        ]
+      },
+      {
+        id: 'p2_4',
+        stem: 'Một cơ sở nuôi thủy sản áp dụng các biện pháp quản lí và xử lí môi trường trước, trong và sau khi nuôi.',
+        items: [
+          { label: 'a', text: 'Trước khi cấp nước vào ao nuôi, việc nạo vét, bón vôi, phơi đáy và lấy nước qua túi lọc giúp diệt tạp, khử trùng, cải tạo đáy và hạn chế mầm bệnh.', answer: true, explanation: 'Nạo vét, bón vôi, phơi đáy và lấy nước qua túi lọc giúp diệt tạp, khử trùng và hạn chế mầm bệnh.' },
+          { label: 'b', text: 'Nước thải sau khi nuôi thủy sản cần được thu gom xử lí qua ao lắng hoặc hệ thống xử lí trước khi thải ra môi trường, không xả bừa bãi gây lây lan dịch bệnh.', answer: true, explanation: 'Nước thải cần qua ao lắng/hệ thống xử lí đạt chuẩn trước khi xả ra môi trường.' },
+          { label: 'c', text: 'Bùn đáy ao nuôi tôm lợ, mặn có độ muối cao nên có thể dùng bón trực tiếp cho mọi loại cây trồng cạn mà không cần lưu ý gì.', answer: false, explanation: 'Bùn đáy ao tôm lợ/mặn chứa độ muối cao, không thể bón trực tiếp cho mọi cây trồng cạn mà cần xử lí/phù hợp.' },
+          { label: 'd', text: 'Ứng dụng vi sinh vật có lợi (như Bacillus, Lactobacillus, vi khuẩn nitrate hóa...) giúp phân hủy chất hữu cơ, chuyển hóa khí độc và ức chế vi khuẩn gây bệnh, góp phần nuôi trồng an toàn, bền vững.', answer: true, explanation: 'Vi sinh vật có lợi phân hủy hữu cơ, chuyển hóa khí độc và ức chế vi khuẩn gây hại.' }
+        ]
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const EXAM_DURATION_SECONDS = 45 * 60;
+
+    // ================= STATE =================
+    let state = {
+      mode: 'practice',
+      layout: 'all',
+      submitted: false,
+      currentIndex: 0,
+      part1: [],
+      part2: [],
+      answersP1: {},
+      answersP2: {},
+      timerInterval: null,
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      startTime: null,
+      elapsedSeconds: 0
+    };
+
+    // ================= UTILS =================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function formatScore(num) {
+      return num.toFixed(2).replace('.', ',');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function showConfirm(title, message, onOk) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+      okBtn.onclick = () => { cleanup(); onOk(); };
+      cancelBtn.onclick = cleanup;
+    }
+
+    // ================= PREPARE QUIZ =================
+    function initQuizData() {
+      state.part1 = shuffle(RAW_PART1).map((q) => {
+        const options = shuffle([
+          { text: q.correct, isCorrect: true },
+          ...q.wrongs.map((w) => ({ text: w, isCorrect: false }))
+        ]);
+        return { ...q, options };
+      });
+
+      state.part2 = shuffle(RAW_PART2).map((q) => ({ ...q }));
+      state.answersP1 = {};
+      state.answersP2 = {};
+      state.submitted = false;
+      state.currentIndex = 0;
+      state.remainingSeconds = EXAM_DURATION_SECONDS;
+      state.elapsedSeconds = 0;
+      state.startTime = Date.now();
+    }
+
+    function startTimer() {
+      stopTimer();
+      const timerBox = document.getElementById('timer-box');
+      const timerDisplay = document.getElementById('timer-display');
+      if (state.mode !== 'exam') {
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+        return;
+      }
+      timerBox.classList.remove('hidden');
+      timerBox.classList.add('flex');
+      timerDisplay.textContent = formatTime(state.remainingSeconds);
+
+      state.timerInterval = setInterval(() => {
+        if (state.submitted) { stopTimer(); return; }
+        state.remainingSeconds--;
+        timerDisplay.textContent = formatTime(Math.max(0, state.remainingSeconds));
+        if (state.remainingSeconds <= 300) {
+          timerBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-700');
+          timerBox.classList.remove('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        }
+        if (state.remainingSeconds <= 0) {
+          stopTimer();
+          showToast('Đã hết thời gian 45 phút! Hệ thống tự động nộp bài.');
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    // ================= SCORING =================
+    function calculatePart2QuestionScore(correctCount) {
+      if (correctCount === 1) return 0.1;
+      if (correctCount === 2) return 0.25;
+      if (correctCount === 3) return 0.5;
+      if (correctCount === 4) return 1.0;
+      return 0;
+    }
+
+    function computeScores() {
+      let p1Correct = 0;
+      state.part1.forEach((q) => {
+        const chosenIdx = state.answersP1[q.id];
+        if (chosenIdx !== undefined && q.options[chosenIdx].isCorrect) p1Correct++;
+      });
+      const p1Score = p1Correct * 0.25;
+
+      let p2Score = 0;
+      let p2ItemsCorrect = 0;
+      state.part2.forEach((q) => {
+        const ansObj = state.answersP2[q.id] || {};
+        let c = 0;
+        q.items.forEach((item) => {
+          if (ansObj[item.label] === item.answer) {
+            c++;
+            p2ItemsCorrect++;
+          }
+        });
+        p2Score += calculatePart2QuestionScore(c);
+      });
+
+      return { p1Correct, p1Score, p2ItemsCorrect, p2Score, total: p1Score + p2Score };
+    }
+
+    function getAnsweredCount() {
+      const p1Done = Object.keys(state.answersP1).length;
+      let p2Done = 0;
+      state.part2.forEach((q) => {
+        const ans = state.answersP2[q.id] || {};
+        if (Object.keys(ans).length === 4) p2Done++;
+      });
+      return p1Done + p2Done;
+    }
+
+    // ================= RENDERING =================
+    function renderHeaderInfo() {
+      const badge = document.getElementById('header-mode-badge');
+      if (state.mode === 'practice') {
+        badge.textContent = 'Thi thử (Luyện tập)';
+        badge.className = 'font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      } else {
+        badge.textContent = 'Thi thật (45 phút)';
+        badge.className = 'font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+      }
+
+      const done = getAnsweredCount();
+      document.getElementById('header-progress').textContent = `Đã làm: ${done}/28 câu`;
+      document.getElementById('sidebar-progress').textContent = `${done}/28`;
+
+      document.getElementById('toggle-layout-btn').textContent = state.layout === 'all' ? 'Từng câu' : 'Toàn bộ';
+
+      const submitBtn = document.getElementById('submit-btn');
+      const restartBtn = document.getElementById('restart-btn');
+      if (state.submitted) {
+        submitBtn.classList.add('hidden');
+        restartBtn.classList.remove('hidden');
+      } else {
+        submitBtn.classList.remove('hidden');
+        restartBtn.classList.add('hidden');
+      }
+    }
+
+    function buildPart1Card(q, idx) {
+      const chosenIdx = state.answersP1[q.id];
+      const isAnswered = chosenIdx !== undefined;
+      const showFeedback = state.submitted || (state.mode === 'practice' && isAnswered);
+      const isLocked = showFeedback;
+
+      let optionsHtml = '';
+      q.options.forEach((opt, oIdx) => {
+        const isSelected = chosenIdx === oIdx;
+        let btnClass = 'border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 text-slate-700';
+        let letterClass = 'bg-slate-100 text-slate-600';
+        let iconHtml = '';
+
+        if (showFeedback) {
+          if (opt.isCorrect) {
+            btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500';
+            letterClass = 'bg-emerald-600 text-white';
+            iconHtml = `<span class="ml-auto text-emerald-600 font-bold text-xs shrink-0">✓ Đúng</span>`;
+          } else if (isSelected && !opt.isCorrect) {
+            btnClass = 'border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500';
+            letterClass = 'bg-rose-600 text-white';
+            iconHtml = `<span class="ml-auto text-rose-600 font-bold text-xs shrink-0">✗ Sai</span>`;
+          } else {
+            btnClass = 'border-slate-200 bg-slate-50 text-slate-400';
+            letterClass = 'bg-slate-200 text-slate-500';
+          }
+        } else if (isSelected) {
+          btnClass = 'border-sky-500 bg-sky-50 text-sky-900 ring-1 ring-sky-500';
+          letterClass = 'bg-sky-600 text-white';
+        }
+
+        optionsHtml += `
+          <button
+            type="button"
+            data-qid="${q.id}"
+            data-oidx="${oIdx}"
+            class="p1-opt-btn option-btn w-full text-left p-3 sm:p-3.5 rounded-xl border-2 flex items-start gap-3 ${btnClass} ${isLocked ? 'cursor-default' : 'cursor-pointer'}"
+            ${isLocked ? 'disabled' : ''}
+          >
+            <span class="w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ${letterClass}">${LETTERS[oIdx]}</span>
+            <span class="text-sm sm:text-[15px] leading-relaxed flex-1 pt-0.5">${opt.text}</span>
+            ${iconHtml}
+          </button>
+        `;
+      });
+
+      let feedbackHtml = '';
+      if (showFeedback) {
+        const userCorrect = isAnswered && q.options[chosenIdx].isCorrect;
+        const boxStyle = userCorrect
+          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          : isAnswered
+            ? 'bg-rose-50 border-rose-200 text-rose-900'
+            : 'bg-amber-50 border-amber-200 text-amber-900';
+        const heading = userCorrect
+          ? 'Chính xác! (+0,25 điểm)'
+          : isAnswered
+            ? 'Chưa chính xác!'
+            : 'Bạn chưa chọn đáp án câu này';
+        const correctLetter = LETTERS[q.options.findIndex((o) => o.isCorrect)];
+
+        feedbackHtml = `
+          <div class="mt-4 p-3.5 sm:p-4 rounded-xl border ${boxStyle} text-sm space-y-1 fade-in">
+            <div class="font-bold flex items-center gap-1.5">
+              <span>${heading}</span>
+              ${!userCorrect ? `<span class="font-normal">Đáp án đúng là <strong>${correctLetter}</strong>.</span>` : ''}
+            </div>
+            <p class="leading-relaxed opacity-95"><strong>Giải thích:</strong> ${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="q-card-${idx}" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 fade-in">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">
+              Phần I • Câu ${idx + 1}
+            </span>
+            <span class="text-xs text-slate-400 font-medium">0,25 điểm</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug mb-4">${q.question}</h3>
+          <div class="space-y-2.5">${optionsHtml}</div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function buildPart2Card(q, p2Idx) {
+      const globalIdx = 24 + p2Idx;
+      const ansObj = state.answersP2[q.id] || {};
+      let itemsHtml = '';
+      let correctCount = 0;
+
+      q.items.forEach((item) => {
+        const chosen = ansObj[item.label];
+        const isAnswered = chosen !== undefined;
+        const showFeedback = state.submitted || (state.mode === 'practice' && isAnswered);
+        const isLocked = showFeedback;
+        if (isAnswered && chosen === item.answer) correctCount++;
+
+        const btnBase = 'px-3.5 py-1.5 rounded-lg border-2 text-xs sm:text-sm font-bold transition';
+        let trueCls = 'border-slate-200 bg-white text-slate-600 hover:border-emerald-400';
+        let falseCls = 'border-slate-200 bg-white text-slate-600 hover:border-rose-400';
+
+        if (showFeedback) {
+          if (chosen === true) {
+            trueCls = item.answer === true
+              ? 'border-emerald-600 bg-emerald-600 text-white'
+              : 'border-rose-600 bg-rose-600 text-white';
+            falseCls = item.answer === false
+              ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+              : 'border-slate-200 bg-slate-50 text-slate-400';
+          } else if (chosen === false) {
+            falseCls = item.answer === false
+              ? 'border-emerald-600 bg-emerald-600 text-white'
+              : 'border-rose-600 bg-rose-600 text-white';
+            trueCls = item.answer === true
+              ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+              : 'border-slate-200 bg-slate-50 text-slate-400';
+          } else {
+            if (item.answer === true) trueCls = 'border-emerald-500 bg-emerald-50 text-emerald-700';
+            if (item.answer === false) falseCls = 'border-emerald-500 bg-emerald-50 text-emerald-700';
+          }
+        } else {
+          if (chosen === true) trueCls = 'border-sky-600 bg-sky-600 text-white';
+          if (chosen === false) falseCls = 'border-sky-600 bg-sky-600 text-white';
+        }
+
+        let fbHtml = '';
+        if (showFeedback) {
+          const ok = isAnswered && chosen === item.answer;
+          fbHtml = `
+            <div class="mt-2.5 p-2.5 rounded-lg text-xs leading-relaxed border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : isAnswered ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-amber-50 border-amber-200 text-amber-900'}">
+              <strong>${ok ? 'Đúng!' : isAnswered ? 'Sai!' : 'Chưa chọn!'}</strong>
+              Đáp án: <strong>${item.answer ? 'Đúng' : 'Sai'}</strong>. ${item.explanation}
+            </div>
+          `;
+        }
+
+        itemsHtml += `
+          <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-sm text-slate-800 leading-relaxed flex-1">
+                <span class="font-bold text-slate-900 mr-1">${item.label})</span>${item.text}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-qid="${q.id}" data-label="${item.label}" data-val="true" class="p2-opt-btn ${btnBase} ${trueCls}" ${isLocked ? 'disabled' : ''}>Đúng</button>
+                <button type="button" data-qid="${q.id}" data-label="${item.label}" data-val="false" class="p2-opt-btn ${btnBase} ${falseCls}" ${isLocked ? 'disabled' : ''}>Sai</button>
+              </div>
+            </div>
+            ${fbHtml}
+          </div>
+        `;
+      });
+
+      const showScoreTag = state.submitted || (state.mode === 'practice' && Object.keys(ansObj).length === 4);
+      const qScore = showScoreTag ? formatScore(calculatePart2QuestionScore(correctCount)) : null;
+
+      return `
+        <article id="q-card-${globalIdx}" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 fade-in">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 font-bold text-xs border border-teal-100">
+              Phần II • Câu ${p2Idx + 1} (Đúng / Sai)
+            </span>
+            <span class="text-xs font-medium ${showScoreTag ? 'text-emerald-700 font-bold' : 'text-slate-400'}">
+              ${showScoreTag ? `Đạt ${qScore} / 1,00 điểm` : 'Tối đa 1,00 điểm'}
+            </span>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-snug mb-4">${q.stem}</h3>
+          <div class="space-y-3">${itemsHtml}</div>
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const singleFooter = document.getElementById('single-nav-footer');
+
+      if (state.layout === 'single') {
+        singleFooter.classList.remove('hidden');
+        document.getElementById('prev-q-btn').disabled = state.currentIndex === 0;
+        document.getElementById('next-q-btn').disabled = state.currentIndex === 27;
+        document.getElementById('single-q-indicator').textContent = state.currentIndex < 24
+          ? `Phần I: Câu ${state.currentIndex + 1} / 24`
+          : `Phần II: Câu ${state.currentIndex - 23} / 4`;
+
+        container.innerHTML = state.currentIndex < 24
+          ? buildPart1Card(state.part1[state.currentIndex], state.currentIndex)
+          : buildPart2Card(state.part2[state.currentIndex - 24], state.currentIndex - 24);
+      } else {
+        singleFooter.classList.add('hidden');
+        let html = `
+          <div class="flex items-center gap-2 pt-1">
+            <div class="h-px flex-1 bg-slate-200"></div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 px-2">Phần I: Trắc nghiệm nhiều phương án (6,0 điểm)</span>
+            <div class="h-px flex-1 bg-slate-200"></div>
+          </div>
+        `;
+        state.part1.forEach((q, idx) => { html += buildPart1Card(q, idx); });
+
+        html += `
+          <div class="flex items-center gap-2 pt-4">
+            <div class="h-px flex-1 bg-slate-200"></div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 px-2">Phần II: Trắc nghiệm Đúng / Sai (4,0 điểm)</span>
+            <div class="h-px flex-1 bg-slate-200"></div>
+          </div>
+        `;
+        state.part2.forEach((q, idx) => { html += buildPart2Card(q, idx); });
+
+        container.innerHTML = html;
+      }
+
+      bindQuestionEvents();
+      renderPalette();
+      renderHeaderInfo();
+    }
+
+    function renderPalette() {
+      const renderGrid = (el1, el2) => {
+        el1.innerHTML = '';
+        state.part1.forEach((q, idx) => {
+          const chosenIdx = state.answersP1[q.id];
+          const answered = chosenIdx !== undefined;
+          const showResult = state.submitted || (state.mode === 'practice' && answered);
+
+          let cls = 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200';
+          if (showResult) {
+            cls = (answered && q.options[chosenIdx].isCorrect)
+              ? 'bg-emerald-500 border-emerald-600 text-white'
+              : 'bg-rose-500 border-rose-600 text-white';
+          } else if (answered) {
+            cls = 'bg-sky-100 border-sky-400 text-sky-900';
+          }
+          if (state.layout === 'single' && state.currentIndex === idx) {
+            cls += ' ring-2 ring-offset-1 ring-slate-800';
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `h-8 rounded-lg border text-xs font-bold transition ${cls}`;
+          btn.textContent = idx + 1;
+          btn.onclick = () => jumpToQuestion(idx);
+          el1.appendChild(btn);
+        });
+
+        el2.innerHTML = '';
+        state.part2.forEach((q, p2Idx) => {
+          const globalIdx = 24 + p2Idx;
+          const ansObj = state.answersP2[q.id] || {};
+          const count = Object.keys(ansObj).length;
+          const allDone = count === 4;
+          const showResult = state.submitted || (state.mode === 'practice' && allDone);
+
+          let cls = 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200';
+          if (showResult) {
+            let correctCount = 0;
+            q.items.forEach((it) => { if (ansObj[it.label] === it.answer) correctCount++; });
+            if (correctCount === 4) cls = 'bg-emerald-500 border-emerald-600 text-white';
+            else if (correctCount > 0) cls = 'bg-amber-500 border-amber-600 text-white';
+            else cls = 'bg-rose-500 border-rose-600 text-white';
+          } else if (count > 0) {
+            cls = 'bg-sky-100 border-sky-400 text-sky-900';
+          }
+          if (state.layout === 'single' && state.currentIndex === globalIdx) {
+            cls += ' ring-2 ring-offset-1 ring-slate-800';
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `h-8 rounded-lg border text-xs font-bold transition ${cls}`;
+          btn.textContent = `C${p2Idx + 1}`;
+          btn.onclick = () => jumpToQuestion(globalIdx);
+          el2.appendChild(btn);
+        });
+      };
+
+      renderGrid(document.getElementById('palette-p1'), document.getElementById('palette-p2'));
+      renderGrid(document.getElementById('mobile-palette-p1'), document.getElementById('mobile-palette-p2'));
+    }
+
+    function jumpToQuestion(globalIdx) {
+      document.getElementById('mobile-palette-modal').classList.add('hidden');
+      if (state.layout === 'single') {
+        state.currentIndex = globalIdx;
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(`q-card-${globalIdx}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function bindQuestionEvents() {
+      document.querySelectorAll('.p1-opt-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const qid = btn.dataset.qid;
+          const oidx = Number(btn.dataset.oidx);
+          if (state.submitted || (state.mode === 'practice' && state.answersP1[qid] !== undefined)) return;
+          state.answersP1[qid] = oidx;
+          renderQuestions();
+        };
+      });
+
+      document.querySelectorAll('.p2-opt-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const qid = btn.dataset.qid;
+          const label = btn.dataset.label;
+          const val = btn.dataset.val === 'true';
+          if (!state.answersP2[qid]) state.answersP2[qid] = {};
+          if (state.submitted || (state.mode === 'practice' && state.answersP2[qid][label] !== undefined)) return;
+          state.answersP2[qid][label] = val;
+          renderQuestions();
+        };
+      });
+    }
+
+    // ================= SUBMIT & RESULTS =================
+    function submitQuiz(auto = false) {
+      const done = getAnsweredCount();
+      const doSubmit = () => {
+        stopTimer();
+        state.submitted = true;
+        state.elapsedSeconds = state.mode === 'exam'
+          ? Math.min(EXAM_DURATION_SECONDS, EXAM_DURATION_SECONDS - state.remainingSeconds)
+          : Math.floor((Date.now() - state.startTime) / 1000);
+
+        const scores = computeScores();
+        document.getElementById('result-total-score').textContent = `${formatScore(scores.total)} / 10,00 điểm`;
+        document.getElementById('res-p1-score').textContent = `${formatScore(scores.p1Score)} / 6,00`;
+        document.getElementById('res-p1-count').textContent = `${scores.p1Correct}/24 câu đúng`;
+        document.getElementById('res-p2-score').textContent = `${formatScore(scores.p2Score)} / 4,00`;
+        document.getElementById('res-p2-count').textContent = `${scores.p2ItemsCorrect}/16 ý đúng`;
+        document.getElementById('res-time-spent').textContent = formatTime(state.elapsedSeconds);
+        document.getElementById('res-mode-label').textContent = state.mode === 'exam' ? 'Thi thật' : 'Thi thử';
+
+        let rank = 'Cần cố gắng thêm';
+        if (scores.total >= 9) rank = 'Xuất sắc!';
+        else if (scores.total >= 8) rank = 'Giỏi';
+        else if (scores.total >= 6.5) rank = 'Khá';
+        else if (scores.total >= 5) rank = 'Đạt';
+        document.getElementById('res-rank').textContent = rank;
+
+        document.getElementById('result-banner').classList.remove('hidden');
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      if (auto) {
+        doSubmit();
+      } else {
+        const msg = done < 28
+          ? `Bạn mới hoàn thành ${done}/28 câu. Bạn vẫn muốn nộp bài ngay bây giờ chứ?`
+          : 'Bạn đã hoàn thành tất cả 28 câu. Xác nhận nộp bài để xem điểm và giải thích?';
+        showConfirm('Xác nhận nộp bài', msg, doSubmit);
+      }
+    }
+
+    function startQuiz() {
+      initQuizData();
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      document.getElementById('result-banner').classList.add('hidden');
+      const timerBox = document.getElementById('timer-box');
+      timerBox.classList.remove('bg-rose-50', 'border-rose-300', 'text-rose-700');
+      timerBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+      startTimer();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= EVENT LISTENERS =================
+    document.querySelectorAll('.mode-select-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.mode-select-btn').forEach((b) => {
+          const active = b.dataset.mode === state.mode;
+          b.className = active
+            ? 'mode-select-btn text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 ring-2 ring-emerald-200 transition'
+            : 'mode-select-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition';
+          const dot = b.querySelector('span.rounded-full');
+          const inner = dot.querySelector('span');
+          if (active) {
+            dot.className = 'w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center';
+            inner.className = 'w-1.5 h-1.5 rounded-full bg-white';
+          } else {
+            dot.className = 'w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center';
+            inner.className = 'w-1.5 h-1.5 rounded-full bg-transparent';
+          }
+        });
+      };
+    });
+
+    document.querySelectorAll('.layout-select-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.layout = btn.dataset.layout;
+        document.querySelectorAll('.layout-select-btn').forEach((b) => {
+          const active = b.dataset.layout === state.layout;
+          b.className = active
+            ? 'layout-select-btn text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 ring-2 ring-emerald-200 transition'
+            : 'layout-select-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition';
+          const dot = b.querySelector('span.rounded-full');
+          const inner = dot.querySelector('span');
+          if (active) {
+            dot.className = 'w-4 h-4 rounded-full bg-emerald-600 flex items-center justify-center';
+            inner.className = 'w-1.5 h-1.5 rounded-full bg-white';
+          } else {
+            dot.className = 'w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center';
+            inner.className = 'w-1.5 h-1.5 rounded-full bg-transparent';
+          }
+        });
+      };
+    });
+
+    document.getElementById('start-btn').onclick = startQuiz;
+
+    document.getElementById('back-home-btn').onclick = () => {
+      if (!state.submitted && getAnsweredCount() > 0) {
+        showConfirm('Quay về trang chủ', 'Tiến độ làm bài hiện tại sẽ không được lưu. Bạn muốn quay về?', () => {
+          stopTimer();
+          document.getElementById('quiz-screen').classList.add('hidden');
+          document.getElementById('start-screen').classList.remove('hidden');
+        });
+      } else {
+        stopTimer();
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('start-screen').classList.remove('hidden');
+      }
+    };
+
+    document.getElementById('toggle-layout-btn').onclick = () => {
+      state.layout = state.layout === 'all' ? 'single' : 'all';
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.getElementById('prev-q-btn').onclick = () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    document.getElementById('next-q-btn').onclick = () => {
+      if (state.currentIndex < 27) {
+        state.currentIndex++;
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    document.getElementById('submit-btn').onclick = () => submitQuiz(false);
+    document.getElementById('restart-btn').onclick = startQuiz;
+    document.getElementById('result-restart-btn').onclick = startQuiz;
+
+    document.getElementById('mobile-palette-btn').onclick = () => {
+      document.getElementById('mobile-palette-modal').classList.remove('hidden');
+    };
+    document.getElementById('close-mobile-palette').onclick = () => {
+      document.getElementById('mobile-palette-modal').classList.add('hidden');
+    };
+    document.getElementById('mobile-palette-backdrop').onclick = () => {
+      document.getElementById('mobile-palette-modal').classList.add('hidden');
+    };
+  </script>
+</body>
+</html>
